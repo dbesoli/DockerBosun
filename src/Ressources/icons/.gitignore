@@ -1,0 +1,5 @@
+# Only the ring-inner icon set is used by the app and the Telegram bot.
+# The ring-outer / rings-both variants and the preview are kept locally but not versioned.
+*
+!.gitignore
+!ring-inner*

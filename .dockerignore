@@ -1,0 +1,13 @@
+**/bin
+**/obj
+tests
+tools
+docs
+.git
+.gitignore
+.dockerignore
+compose.yaml
+.env
+.env.example
+*.md
+build_output.txt

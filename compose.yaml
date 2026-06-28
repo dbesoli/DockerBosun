@@ -1,0 +1,20 @@
+services:
+  dockerbosun:
+    build: .
+    image: dockerbosun:local
+    container_name: dockerbosun
+    restart: unless-stopped
+    # Run as root so the Docker CLI can use the mounted socket and ~/.docker/config.json.
+    user: root
+    env_file: .env
+    ports:
+      - "${BOSUN_RPC_PORT:-9100}:${BOSUN_RPC_PORT:-9100}"
+    volumes:
+      # Docker control
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Registry auth for `docker buildx imagetools inspect` (update detection)
+      - ${HOME}/.docker/config.json:/root/.docker/config.json:ro
+      # Mutable cluster state (peers, update/event config)
+      - ./mounts:/app/mounts
+      # Stacks base dir mounted at the SAME path so `docker compose up -d` finds each stack
+      - ${BOSUN_DOCKER_BASE_PATH}:${BOSUN_DOCKER_BASE_PATH}

@@ -1,0 +1,12 @@
+# .NET build output
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+# Build logs / scratch
+build_output.txt
+*.binlog
+
+# User-specific
+*.user
